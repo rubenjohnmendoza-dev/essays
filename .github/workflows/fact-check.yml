@@ -1,0 +1,28 @@
+name: fact-check
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  fact-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: essays }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      # The whole history is needed, because the sources are read at fixed commits.
+      - name: Get the repositories that the essay cites
+        run: |
+          for r in exogenous-mcp chronicle gatekeeper-mcp agent-ops-workbench incident-room AI-Portfolio-2027; do
+            git clone -q "https://github.com/rubenjohnmendoza-dev/$r" &
+          done
+          wait
+      - name: Every number has a source, and the pages are up to date
+        run: python essays/scripts/build.py --check
+      - name: The cited upstream pages still say what the essay needs
+        run: python essays/scripts/upstream.py --check
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Plain Git behaves as the essay says
+        run: python essays/scripts/plain_git_merge.py

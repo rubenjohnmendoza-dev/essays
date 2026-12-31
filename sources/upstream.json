@@ -1,0 +1,127 @@
+{
+ "checked": "2026-12-31",
+ "pages": {
+  "https://github.com/modelcontextprotocol/servers/issues/5856": {
+   "title": "filesystem: two concurrent `edit_file` calls on one file both return success, but one edit is lost",
+   "status": "completed",
+   "date": "2026-12-10",
+   "says": [
+    "two concurrent `edit_file` calls on one file both return success",
+    "macOS 26.6"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/pull/5902": {
+   "title": "fix(filesystem): stop concurrent edit_file calls losing an edit",
+   "status": "merged",
+   "date": "2026-12-10",
+   "says": [
+    "queues calls per path",
+    "losing call returned an error: 12; one edit lost, both succeeded: 8"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/issues/5903": {
+   "title": "filesystem: concurrent edit_file calls from two server processes can still lose an edit",
+   "status": "completed",
+   "date": "2026-12-10",
+   "says": [
+    "one edit can still be lost",
+    "No cross-process lock will be built."
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/pull/5920": {
+   "title": "docs(filesystem): document that edit_file is not coordinated across server processes",
+   "status": "merged",
+   "date": "2026-12-10",
+   "says": [
+    "separate server processes do not coordinate their edits"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/issues/5755": {
+   "title": "git: README should state that --repository does not defend against concurrent working-tree writers",
+   "status": "not_planned",
+   "date": "2026-12-10",
+   "says": [
+    "does not defend against an untrusted process writing to the repository's working tree",
+    "Closing as not planned under the git server's new threat model (#5839)"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/issues/5839": {
+   "title": "git: align the threat model with git's (trusted repositories) and remove the hardening it retires",
+   "status": "completed",
+   "date": "2026-12-11",
+   "says": [
+    "The repository is trusted the way git trusts it"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/issues/3573": {
+   "title": "Add tool annotations to server-git (12 tools, 0 annotated)",
+   "status": "completed",
+   "date": "2026-03-15",
+   "says": [
+    "`destructiveHint: false`, `idempotentHint: true`"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/pull/3589": {
+   "title": "add tools | #3589",
+   "status": "merged",
+   "date": "2026-03-15",
+   "says": [
+    "All 12 git tool annotations are semantically correct"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/pull/6061": {
+   "title": "fix(git): commit from an index that holds a non-UTF-8 path",
+   "status": "merged",
+   "date": "2026-12-31",
+   "says": [
+    "GitPython's `Commit.create_from_tree` still writes the commit and moves the branch"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/issues/6065": {
+   "title": "git: git_commit can drop or undo a commit that another git process makes at the same moment",
+   "status": "open",
+   "date": "2026-12-31",
+   "says": [
+    "28 were fine, **8 lost a commit, 3 undid one**",
+    "My control run with plain git lost none.",
+    "| `v2/main` at ab11fd6 | Windows | 40 | 9 | 0 |"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/issues/4797": {
+   "title": "memory: two server processes sharing MEMORY_FILE_PATH silently discard each other's writes (the #4555 mutex is per-process)",
+   "status": "completed",
+   "date": "2026-10-05",
+   "says": [
+    "two server processes sharing MEMORY_FILE_PATH silently discard each other's writes"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0": {
+   "title": "v2.7.0",
+   "status": "released",
+   "date": "2026-12-05",
+   "says": [
+    "| `mcp-server-git` | `2026.12.5` | PyPI | **published** |"
+   ],
+   "git_advisories": 20
+  },
+  "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0": {
+   "title": "v2.8.0",
+   "status": "released",
+   "date": "2026-12-11",
+   "says": [
+    "The repository is now trusted, as Git trusts it",
+    "| `@modelcontextprotocol/server-filesystem` | `2.4.3` | npm | **published** |",
+    "/pull/5902"
+   ]
+  },
+  "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0": {
+   "title": "v2.10.0",
+   "status": "released",
+   "date": "2026-12-25",
+   "says": [
+    "| `@modelcontextprotocol/server-filesystem` | `2.6.0` | npm | **published** |",
+    "| `mcp-server-git` | `2026.12.25` | PyPI | **published** |"
+   ]
+  }
+ }
+}
